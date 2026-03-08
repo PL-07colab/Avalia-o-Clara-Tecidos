@@ -1,0 +1,242 @@
+/* --- Variáveis de Cor (Extraídas do Logo) --- */
+:root {
+    --azul-escuro: #002060; /* Azul principal do texto/fundo */
+    --dourado-claro: #F2D98C; /* Fundo do card de avaliação */
+    --dourado-escuro: #B8963E; /* Detalhes e bordas das estrelas */
+    --creme-fundo: #FDF8E6; /* Fundo do textarea */
+    --branco-transparente: rgba(255, 255, 255, 0.8);
+    --sombra: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Reset Básico --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: auto; /* Evita barras de rolagem durante a animação */
+    padding: 20px 0;
+}
+
+/* --- Fundo de Tecidos (Simulação) --- */
+.fundo-tecidos {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* No site real, você usaria uma imagem de tecidos aqui */
+    background: linear-gradient(135deg, #e0e0e0 25%, #f5f5f5 100%);
+    z-index: -1;
+}
+
+/* --- Container Principal (Efeito Glassmorphism) --- */
+.container-principal {
+    width: 90%;
+    max-width: 450px;
+    margin: auto;
+    background: var(--branco-transparente);
+    backdrop-filter: blur(10px); /* Efeito de vidro */
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    
+    /* Animação de Entrada do Card */
+    animation: entradaCard 1s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes entradaCard {
+    from { opacity: 0; transform: translateY(50px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- Header Azul --- */
+.header-azul {
+    background-color: var(--azul-escuro);
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    color: white;
+}
+
+.logo-principal {
+    max-width: 150px;
+    height: auto;
+    border-radius: 15px; /* Arredonda as pontas da imagem amarela */
+    border: 3px solid var(--dourado-claro); /* Adiciona uma borda fina dourada */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    animation: flutuarLogo 3s ease-in-out infinite;
+}
+
+
+@keyframes flutuarLogo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.titulo-pagina {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    color: var(--dourado-claro);
+    font-weight: bold;
+}
+
+.icone-usuario-topo {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    color: var(--dourado-claro);
+    opacity: 0.8;
+}
+
+/* --- Seção Dourada de Avaliação --- */
+.secao-avaliacao {
+    background-color: var(--dourado-claro);
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    border-top: 5px solid var(--dourado-escuro);
+}
+
+.subtitulo {
+    color: var(--azul-escuro);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.icone-usuario-card {
+    position: absolute;
+    top: -25px; /* Metade para fora do header */
+    right: 30px;
+    font-size: 3rem;
+    color: var(--dourado-escuro);
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --- Sistema de Estrelas --- */
+.estrelas {
+    display: flex;
+    flex-direction: row-reverse; /* Importante para a lógica de hover do CSS */
+    justify-content: center;
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.estrela {
+    color: #ccc; /* Cor padrão (vazia) */
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    margin: 0 5px;
+}
+
+/* Animação ao passar o mouse: pinta a estrela atual e as anteriores */
+.estrela:hover,
+.estrela:hover ~ .estrela {
+    color: var(--azul-escuro);
+    transform: scale(1.2) rotate(5deg);
+}
+
+/* Estilo para quando a estrela for clicada (definido pelo JS) */
+.estrela.ativa {
+    color: var(--azul-escuro);
+    font-weight: 900; /* Muda de 'far' para 'fas' no FontAwesome */
+}
+
+/* --- Form grupo e Textarea --- */
+.form-grupo {
+    width: 100%;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    background-color: var(--creme-fundo);
+    border: 2px solid var(--azul-escuro);
+    border-radius: 10px;
+    padding: 15px;
+    color: var(--azul-escuro);
+    resize: none;
+    margin-bottom: 20px;
+    transition: border-color 0.3s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--dourado-escuro);
+    box-shadow: 0 0 10px rgba(184, 150, 62, 0.3);
+}
+
+/* --- Botão Enviar --- */
+.btn-enviar {
+    background-color: var(--azul-escuro);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-enviar:hover {
+    background-color: #001540;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.btn-enviar:active {
+    transform: translateY(1px);
+}
+
+/* --- Footer --- */
+.footer-pagina {
+    background-color: #fff;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #eee;
+}
+
+.logo-footer {
+    max-width: 80px;
+    margin-bottom: 10px;
+    opacity: 0.7;
+}
+
+.copyright {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.campo-sugestao {
+    margin-top: 10px;
+    border-style: dashed;
+}
+
+textarea {
+    width: 100%;
+    height: 90px;
+    background-color: var(--creme-fundo);
+    border: 2px solid var(--azul-escuro);
+    border-radius: 10px;
+    padding: 15px;
+    color: var(--azul-escuro);
+    resize: none;
+    transition: all 0.3s;
+}
